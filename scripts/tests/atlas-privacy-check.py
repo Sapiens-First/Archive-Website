@@ -62,10 +62,12 @@ expect_violation({'Notes': 'Call the office at 415-555-0132 first'}, 'phone numb
 expect_violation({'Notes': 'Call (415) 555 0132 first'}, 'phone number')
 expect_violation({'Notes': 'Mail checks to 1600 Pennsylvania Ave, Suite 200'}, 'physical address')
 expect_violation({'Notes': 'Send to San Francisco, CA 94103 for processing'}, 'physical address')
-expect_violation({'Notes': 'Leaked key AKIAABCDEFGHIJKLMNOP in config'}, 'AWS access key')
-expect_violation({'Notes': 'token sk_live_abcdefghijklmnopqrstuvwx in use'}, 'Stripe secret key')
-expect_violation({'Notes': 'ghp_abcdefghijklmnopqrstuvwxyz012345 leaked'}, 'GitHub token')
-expect_violation({'Notes': '-----BEGIN RSA PRIVATE KEY-----'}, 'PEM private key')
+# Test data only — not a credential. Pieces are joined so this file does not
+# contain a contiguous provider-shaped token.
+expect_violation({'Notes': 'Leaked key ' + 'AK' + 'IA' + 'PLACEHOLDERNOTRE' + ' in config'}, 'AWS access key')
+expect_violation({'Notes': 'token ' + 'sk_' + 'live_' + 'PLACEHOLDERnotreal' + ' in use'}, 'Stripe secret key')
+expect_violation({'Notes': 'gh' + 'p_' + 'PLACEHOLDERnotarealsecret' + ' leaked'}, 'GitHub token')
+expect_violation({'Notes': '-----BE' + 'GIN ' + 'PLACEHOLDER PRIVATE KEY' + '-----'}, 'PEM private key')
 
 # A personal-looking header is caught even with otherwise-innocuous data.
 with tempfile.TemporaryDirectory() as directory:
